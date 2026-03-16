@@ -44,9 +44,11 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
   res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🚀 Finanzify Pro Server running on http://localhost:${PORT}`);
-  console.log(`📊 API Health: http://localhost:${PORT}/api/health\n`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => {
+    console.log(`\n🚀 Finanzify Pro Server running on http://localhost:${PORT}`);
+    console.log(`📊 API Health: http://localhost:${PORT}/api/health\n`);
+  });
+}
 
 export default app;

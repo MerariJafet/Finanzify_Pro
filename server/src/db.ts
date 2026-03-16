@@ -3,7 +3,8 @@ import bcrypt from 'bcryptjs';
 import path from 'path';
 import fs from 'fs';
 
-const DB_PATH = path.join(__dirname, '..', 'finanzify.db');
+// DB_PATH can be overridden via env var (used in tests for :memory: isolation)
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'finanzify.db');
 
 const db = new Database(DB_PATH);
 
